@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class=""><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقرير الديزل</title>
+<style>
+:root{--bg:#F3F5F9;--card:#FFFFFF;--card2:#F5F7FB;--line:#DCE2EC;--line2:#E9EEF5;--tx:#14213D;--mut:#6B7280;
+ --blue:#1F4E8C;--teal:#1F7A8C;--gold:#B8860B;--green:#2E8B6E;--red:#C0392B;--orange:#D2691E;--purple:#6D4C9F;--pink:#B83B7E;--grey:#94A3B8;
+ --hdr:linear-gradient(110deg,#14213D 0%,#1F2F57 65%,#2A3F6E 100%);--hdrline:#B8860B;--shadow:0 1px 2px rgba(20,33,61,.05),0 6px 16px -10px rgba(20,33,61,.18);--tipbg:#fff}
+html.dark{--bg:#0b1220;--card:#111a2e;--card2:#16213a;--line:#24314f;--line2:#1c2944;--tx:#e6edf7;--mut:#93a3bf;
+ --blue:#60a5fa;--teal:#2dd4bf;--gold:#fbbf24;--green:#34d399;--red:#f87171;--orange:#fb923c;--purple:#a78bfa;--pink:#f472b6;--grey:#64748b;
+ --hdr:linear-gradient(120deg,#0f766e,#1e3a8a 60%,#4c1d95);--hdrline:transparent;--shadow:0 8px 22px -12px #000c;--tipbg:#0b1220}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;font-size:14px}
+html.dark body{background:radial-gradient(1200px 600px at 85% -10%,#15305a66,transparent),var(--bg);background-attachment:fixed}
+.wrap{max-width:1480px;margin:0 auto;padding:18px}
+header{background:var(--hdr);border-radius:16px;padding:18px 24px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:3px solid var(--hdrline);box-shadow:0 10px 28px -14px rgba(20,33,61,.55)}
+html.dark header{box-shadow:0 0 34px #2dd4bf2a}
+header h1{margin:0;font-size:25px}
+header .sub{margin-top:6px;font-size:12.8px;color:#E8D9A8}
+html.dark header .sub{color:#d6e4ff}
+header .badges{display:flex;gap:8px;flex-wrap:wrap}
+header .mch{display:flex;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:4px}
+header .mch button{font:inherit;font-size:13px;font-weight:700;color:#E8D9A8;background:transparent;border:0;border-radius:9px;padding:6px 12px;cursor:pointer}
+header .mch button.on{background:#fff;color:#14213D}
+html.dark header .mch button.on{background:#2dd4bf;color:#0b1220}
+.dl{font-size:11.6px;font-weight:700;margin-top:3px;color:var(--mut)}.dl span{font-weight:400}.dl.gd{color:var(--green)}.dl.bd{color:var(--red)}
+.cmpS{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.cmpS div{flex:1;min-width:160px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;border-top:3px solid var(--c)}.cmpS b{display:block;font-size:26px;color:var(--c)}.cmpS span{font-size:12.5px;color:var(--mut)}
+.vd{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}.vd.gd{color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}.vd.bd{color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}.vd.eq,.vd.nt{color:var(--mut);background:var(--card2)}
+.lbn{display:none;background:color-mix(in srgb,var(--gold) 12%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-right:4px solid var(--gold);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:13px;line-height:1.8;color:var(--tx)}.lbn.on{display:block}.lbn b{color:var(--tx)}
+.dl.nt2{color:var(--mut);font-weight:400}
+.grp td{background:var(--card2);font-weight:800;color:var(--tx)}
+.chg{direction:ltr;unicode-bidi:isolate;display:inline-block}
+header .bd{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:7px 13px;border-radius:12px;font-size:13px}
+header .bd b{font-size:15px}
+/* التبويبات */
+.tabs{display:flex;gap:8px;margin:14px 0 0;padding:0 4px;border-bottom:3px solid var(--tx)}
+html.dark .tabs{border-bottom-color:#2dd4bf55}
+.tab{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 14px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--card);color:var(--tx);font:inherit;font-size:15.5px;font-weight:700;cursor:pointer;transition:.2s;box-shadow:inset 0 -4px 0 -1px color-mix(in srgb,var(--c) 35%,transparent)}
+.tab span.ic{font-size:18px}
+.tab:hover{background:color-mix(in srgb,var(--c) 10%,var(--card));color:var(--c);transform:translateY(-2px)}
+.tab.on{background:var(--c);color:#fff;border-color:var(--c);border-top:4px solid #B8860B;box-shadow:0 -6px 16px -6px color-mix(in srgb,var(--c) 70%,transparent)}
+html.dark .tab.on{color:#0b1220;border-top-color:#fff}
+.page{display:none;animation:pin .35s ease-out}
+.page.on{display:block}
+@keyframes pin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;box-shadow:var(--shadow)}
+.filters label{color:var(--mut);font-size:13px}
+.chip{border:1px solid var(--line);background:var(--card2);color:var(--tx);padding:6px 13px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c,var(--grey));display:inline-block}
+.chip:hover{border-color:var(--c,var(--tx))}
+.chip.on{background:var(--c,var(--tx));border-color:var(--c,var(--tx));color:#fff}
+html.dark .chip.on{color:#0b1220}
+.chip.on i{background:#fff}
+.sep{width:1px;height:26px;background:var(--line);margin:0 2px}
+select,input[type=search]{background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit;font-size:13.5px}
+select.on{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 25%,transparent)}
+.reset{margin-inline-start:auto;border:1px solid var(--red);color:var(--red);background:transparent;border-radius:999px;padding:5px 13px;font:inherit;font-size:12.5px;cursor:pointer;visibility:hidden}
+.reset.show{visibility:visible}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpis.k6{grid-template-columns:repeat(6,1fr)}
+.kpis.k5{grid-template-columns:repeat(5,1fr)}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px 11px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.kpi:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+.kpi:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:var(--c);opacity:.07;left:-30px;bottom:-50px}
+.kpi .t{color:var(--mut);font-size:12.8px}
+.kpi .v{font-size:24px;font-weight:700;margin:6px 0 4px;color:var(--c);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .v small{font-size:13px;font-weight:600;color:var(--mut);margin-inline-start:4px}
+.kpi .d{font-size:11.8px;color:var(--mut);line-height:1.5;min-height:18px}
+.kpi .d b{color:var(--tx)}
+.gauges{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px;position:relative;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center}
+.gc .gt{font-size:14.5px;font-weight:700;text-align:center;line-height:1.3}
+.gc .gt small{display:block;color:var(--mut);font-weight:400;font-size:11.5px;margin-top:2px}
+.gc svg{width:100%;max-width:230px;display:block;margin-top:6px;direction:ltr}
+.gc .ft{align-self:stretch;text-align:center;font-size:12px;color:var(--mut);border-top:1px dashed var(--line);padding-top:7px;margin-top:2px}
+.gc .ft b{color:var(--tx)}
+.gc .tag{position:absolute;top:10px;left:12px;font-size:10.5px;color:var(--mut);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.grid{display:grid;gap:14px;margin-top:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g21{grid-template-columns:1.4fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0;box-shadow:var(--shadow)}
+.card h2{margin:0 0 3px;font-size:16px;display:flex;align-items:center;gap:8px}
+.card h2 i{width:10px;height:10px;border-radius:3px;background:var(--c,var(--teal));display:inline-block}
+.card .hint{color:var(--mut);font-size:12px;margin-bottom:10px;line-height:1.6}
+/* أشرطة أفقية */
+.hb{display:flex;flex-direction:column;gap:7px}
+.hr{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:10px;align-items:center;padding:4px 6px;border-radius:9px;cursor:default;transition:background .15s,opacity .2s}
+.hr.ck{cursor:pointer}
+.hr.ck:hover{background:var(--card2)}
+.hr.sel{background:color-mix(in srgb,var(--gold) 13%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 50%,transparent)}
+.hr.dim{opacity:.4}
+.hr .nm{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hr .nm small{display:block;color:var(--mut);font-weight:400;font-size:11px}
+.hr .tr{height:16px;background:var(--line2);border-radius:6px;overflow:hidden;display:flex}
+.hr .tr div{height:100%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.hr .tr div+div{border-right:2px solid var(--card)}
+.hr .vv{font-weight:700;font-variant-numeric:tabular-nums;font-size:13px;text-align:left;min-width:62px}
+.hr .vv small{color:var(--mut);font-weight:400;font-size:11px;margin-inline-start:7px}
+.mtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.mtabs .chip{padding:4px 11px;font-size:12px}
+/* مقارنة حركة/سكون */
+.vs{display:flex;flex-direction:column;gap:14px}
+.vs .row .lb{display:flex;justify-content:space-between;font-size:12.8px;color:var(--mut);margin-bottom:6px}
+.vs .row .lb b{color:var(--tx)}
+.vs .bar{display:flex;height:30px;border-radius:9px;overflow:hidden;background:var(--line2)}
+.vs .bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;transition:width .5s}
+html.dark .vs .bar div{color:#0b1220}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend span:before{content:"";width:11px;height:11px;border-radius:3px;background:var(--c)}
+.note{margin-top:12px;background:var(--card2);border:1px solid var(--line);border-right:4px solid var(--c);border-radius:10px;padding:9px 12px;font-size:12.8px;line-height:1.7}
+.note b{color:var(--c)}
+.sh{margin:14px 0 8px;font-size:13.5px;color:var(--mut);font-weight:600}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini div{background:var(--card2);border:1px solid var(--line);border-bottom:3px solid var(--c);border-radius:12px;padding:10px;text-align:center}
+.mini b{display:block;font-size:21px;color:var(--c);font-variant-numeric:tabular-nums}
+.mini span{font-size:11.8px;color:var(--mut)}
+.tbl-wrap{max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12.8px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:var(--tx);color:var(--card);font-weight:600;cursor:pointer;z-index:2;user-select:none}
+html.dark th{background:#16213a;color:#5eead4}
+td.n,th.n{text-align:center;font-variant-numeric:tabular-nums}
+tbody tr:hover td{background:color-mix(in srgb,var(--blue) 8%,var(--card))}
+tfoot td{position:sticky;bottom:0;background:var(--card2);border-top:2px solid var(--line);font-weight:700}
+.bdg{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.tbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tip{position:fixed;pointer-events:none;background:var(--tipbg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:12.3px;z-index:20;display:none;box-shadow:0 10px 26px rgba(20,33,61,.22);line-height:1.7;max-width:320px}
+html.dark .tip{border-color:#2dd4bf66;box-shadow:0 10px 30px #000a}
+footer{color:var(--mut);text-align:center;font-size:12px;margin:20px 0 4px}
+@media(max-width:1250px){.kpis,.kpis.k6,.kpis.k5{grid-template-columns:repeat(3,1fr)}.gauges{grid-template-columns:repeat(2,1fr)}.g2,.g3,.g21{grid-template-columns:1fr}}
+@media(max-width:700px){.kpis,.kpis.k6,.kpis.k5{grid-template-columns:repeat(2,1fr)}.tab{font-size:13px;padding:9px 6px}}
+.fm{font-size:11px;font-weight:500;color:var(--mut);margin-top:2px;line-height:1.5}
+.vf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 8px}
+.vf .vfl{font-size:13px;color:var(--mut)}
+.vf .chip small{opacity:.75;font-size:11px;margin-inline-start:2px}
+.dvb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;flex:1;justify-content:center}
+.dvb .chip{padding:4px 10px;font-size:12px}
+.dvb .chip small{opacity:.75;font-size:10.5px}
+.dvb .chip i{background:var(--c)}
+.xbtn{font:inherit;font-size:12.5px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--green);color:var(--green);background:color-mix(in srgb,var(--green) 8%,transparent);cursor:pointer;white-space:nowrap}
+.xbtn:hover{background:var(--green);color:#fff}
+#cT th,#cT td{padding-left:8px;padding-right:8px}
+#cT th{line-height:1.35}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:6px}
+.tw thead th{position:sticky;top:0;z-index:2}
+/* ===== حركة الكروت الموحدة ===== */
+.kpi{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease!important;will-change:transform}
+.kpi:hover{transform:translateY(-6px)!important;border-color:var(--c)!important;box-shadow:0 12px 26px -8px rgba(20,33,61,.28),0 0 18px color-mix(in srgb,var(--c) 40%,transparent)!important;z-index:2}
+.gc{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease!important;will-change:transform}
+.gc:hover{transform:translateY(-6px)!important;border-color:var(--c)!important;box-shadow:0 12px 26px -8px rgba(20,33,61,.28),0 0 18px color-mix(in srgb,var(--c) 40%,transparent)!important;z-index:2}
+.mini>div{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease!important;will-change:transform}
+.mini>div:hover{transform:translateY(-6px)!important;border-color:var(--c)!important;box-shadow:0 12px 26px -8px rgba(20,33,61,.28),0 0 18px color-mix(in srgb,var(--c) 40%,transparent)!important;z-index:2}
+.kpi:after{transition:opacity .25s ease,transform .35s ease}
+.kpi:hover:after{opacity:.16!important;transform:scale(1.15)}
+@media (prefers-reduced-motion:reduce){.kpi,.gcard,.gauge,.mini>div{transition:none!important}.kpi:hover,.gcard:hover,.gauge:hover,.mini>div:hover{transform:none!important}}
+
+.vm-ov{position:fixed;inset:0;background:rgba(10,18,35,.55);backdrop-filter:blur(3px);z-index:9999;display:none;align-items:center;justify-content:center;padding:24px}
+.vm-ov.on{display:flex}
+.vm{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);width:min(1320px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.vm-h{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.vm-h h3{margin:0;font-size:17px;flex:1}
+.vm-x{font:inherit;font-size:20px;line-height:1;border:0;background:transparent;color:var(--mut);cursor:pointer;padding:4px 8px;border-radius:8px}
+.vm-x:hover{background:var(--card2);color:var(--tx)}
+.vm-s{display:flex;flex-wrap:wrap;gap:10px;padding:12px 18px}
+.vm-s .st{flex:1;min-width:140px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--card2)}
+.vm-s .st b{display:block;font-size:20px}
+.vm-s .st span{font-size:12px;color:var(--mut)}
+.vm-t{display:flex;gap:8px;padding:0 18px 10px;flex-wrap:wrap}
+.vm-b{overflow:auto;padding:0 18px 16px}
+.vm-b table{width:100%;border-collapse:collapse;font-size:12.5px}
+.vm-b th{position:sticky;top:0;background:var(--navy,#14213D);color:#fff;font-weight:700;padding:9px 7px;text-align:right}
+.vm-b td{min-width:0}.vm-b td:nth-child(7){min-width:180px}.vm-b td:last-child{min-width:110px}
+.vm-b td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.vm-b td.n{text-align:center;white-space:nowrap;padding:8px 6px}
+.vm-b .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid var(--c);color:var(--c)}
+.vm-note{font-size:12px;color:var(--mut);padding:0 18px 12px}
+#cK .kpi.vclk{cursor:pointer}
+#cK .kpi.vclk:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,33,61,.14)}
+#cK .kpi.vclk .vh{font-size:11px;color:var(--mut);margin-top:4px}
+.rsc{font-size:12px;line-height:1.7;max-width:340px}
+.rsc .rs b{font-weight:700}
+tr.rsr{cursor:pointer}
+tr.rsr:hover td{background:color-mix(in srgb,var(--blue) 6%,transparent)}
+.rs-sum{width:100%;font-size:14.5px;line-height:1.9;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.rs-ex{display:flex;gap:10px;flex-wrap:wrap;width:100%}
+.rs-ex .st{flex:1;min-width:150px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card)}
+.rs-ex .st b{display:block;font-size:18px}.rs-ex .st span{font-size:12px;color:var(--mut)}
+.rs-h{font-weight:700;font-size:14px;padding-top:4px}
+.rs-t td{padding:9px 8px}
+.rs-bar{height:12px;background:var(--line);border-radius:999px;overflow:hidden}
+.rs-bar i{display:block;height:100%;border-radius:999px}
+.rs-t tr.rs-rest td{color:var(--mut);background:var(--card2)}
+.rs-t tr.rs-tot td{border-top:2px solid var(--tx);font-size:14px}
+.rs-nar{width:100%;border:1px solid var(--line);border-right:5px solid var(--vc);border-radius:12px;padding:12px 16px;background:var(--card2)}
+.rs-v{font-size:17px;font-weight:800;color:var(--vc);margin-bottom:8px}.rs-v span{display:none}
+.rs-cols{display:flex;gap:24px;flex-wrap:wrap}.rs-cols>div{flex:1;min-width:300px}
+.rs-cols h5{margin:4px 0 6px;font-size:14px}
+.rs-cols ul{margin:0;padding-inline-start:20px;font-size:13.5px;line-height:2}
+.rs-v{width:100%;font-size:18px;font-weight:800}.rs-v small{font-size:12px;color:var(--mut);font-weight:500}
+.rs-eq{width:100%;display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.rs-eq>div{flex:1;min-width:190px;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:9px 13px;background:var(--card2)}
+.rs-eq>div span{display:block;font-size:12.5px;color:var(--mut)}.rs-eq>div b{font-size:22px;color:var(--c)}
+.rs-eq>div.res{background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.rs-eq>i{align-self:center;font-style:normal;font-size:22px;font-weight:800;color:var(--mut)}
+.rs-split{width:100%;font-size:13px;color:var(--mut)}.rs-split b{color:var(--tx)}
+.fgw{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.fgw h3{margin:0 0 10px;font-size:14.5px;display:flex;align-items:center;gap:8px}.fgw h3 i{width:9px;height:9px;border-radius:3px;background:var(--c);display:inline-block}
+.fgb{display:flex;height:30px;border-radius:9px;overflow:hidden;gap:2px;background:var(--line)}
+.fgb .seg{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;cursor:pointer;min-width:6px;transition:opacity .15s}
+.fgb .seg.dim{opacity:.3}.fgb .seg.on{outline:3px solid var(--tx);outline-offset:-3px}
+.fgl{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:13px}
+.fgl span{cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:2px 6px;border-radius:8px}
+.fgl span.on{background:var(--card2);outline:1px solid var(--c)}
+.fgl i{width:11px;height:11px;border-radius:3px;background:var(--c);display:inline-block}.fgl small{color:var(--mut)}
+</style>
+<style>
+.rv{margin:0;padding-inline-start:20px;font-size:13.5px;line-height:2}
+.rv b{color:var(--tx)}
+.trend{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.trend .tc{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.trend .tc h3{margin:0;font-size:13px}
+.trend svg{width:100%;display:block;direction:ltr}
+@media(max-width:1250px){.trend{grid-template-columns:repeat(2,1fr)}}
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.kpis.k7{grid-template-columns:repeat(7,1fr)}
+@media(max-width:1250px){.kpis.k7{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){.kpis.k7{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1250px){.kpis.k4{grid-template-columns:repeat(2,1fr)}}
+.gsk{grid-template-columns:1.45fr 1fr;align-items:stretch}
+.gsk .gc{height:100%;justify-content:center}
+@media(max-width:1250px){.gsk{grid-template-columns:1fr}}
+.gsk .sh{margin:10px 0 6px}
+.kmc{display:flex;flex-direction:column}
+.kmc .kml{margin:2px 0 0}
+.kmb{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 0}
+.hr .nm{overflow:visible;line-height:1.6;padding:1px 0}
+.hr .nm small{line-height:1.5;margin-top:1px;overflow:visible}
+.gsk .sh2{margin-top:30px;padding-top:18px;border-top:1px dashed var(--line)}
+.skm{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.skm #skM{display:flex;gap:6px}.skm .chip{padding:4px 12px;font-size:12px}
+.skw{overflow-x:auto;margin-top:4px}
+.sk{position:relative;min-width:600px;direction:ltr}
+.sk svg{display:block;width:100%;overflow:visible}
+.sk .fl{transition:opacity .2s;cursor:default}.sk .fl:hover{opacity:.95!important}
+.skc{position:absolute;width:198px;direction:rtl;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:8px 10px 6px;box-shadow:var(--shadow);transform:translateY(-50%)}
+.skc h4{margin:0 0 4px;font-size:14px;color:var(--c);display:flex;justify-content:space-between;align-items:baseline}
+.skc h4 em{font-style:normal;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.skc .r{display:block;padding:3px 7px;border-radius:8px;line-height:1.35}
+.skc .r+.r{border-top:1px dashed var(--line2)}
+.skc .r span{display:block;color:var(--mut);font-size:11px}
+.skc .r b{display:block;font-variant-numeric:tabular-nums;font-size:13.5px;white-space:nowrap}
+.skc .r b small{color:var(--mut);font-weight:600;font-size:11px;margin-inline-start:3px}
+.skc .r i{font-style:normal;font-size:11px;color:var(--c);font-weight:700;margin-inline-start:6px}
+.skc .r.on{background:color-mix(in srgb,var(--c) 11%,transparent)}.skc .r.on b{color:var(--c)}
+.lead{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-right:4px solid var(--gold);border-radius:12px;padding:11px 16px;font-size:14px;line-height:2;box-shadow:var(--shadow)}
+.lead b{font-variant-numeric:tabular-nums}
+.lead .gd{color:var(--green);font-weight:700}.lead .bd{color:var(--red);font-weight:700}
+</style></head><body>
+<div class="wrap">
+<header>
+ <div><h1>تقرير الديزل — نوفمبر 2026</h1>
+ <div class="sub">مصدر البيانات: المهندس محمد عثمان • اعداد التقرير: حازم حسن</div></div>
+ <div class="badges"><span class="bd">الفترة: 1/11/2026 – 30/11/2026</span></div>
+</header>
+
+<div class="tabs" id="tabs">
+ <button class="tab on" data-p="sum" style="--c:var(--teal)"><span class="ic">⛽</span>ملخص الديزل</button>
+ </div>
+
+<!-- ================= الملخص ================= -->
+<section class="page on" id="p-sum">
+ <div class="filters">
+  <label>الموقع:</label><span id="fLoc"></span>
+  <span class="sep"></span>
+  <label for="fDev">انحراف الاستهلاك:</label><select id="fDev"></select>
+  <button class="reset" id="sReset" type="button">✕ إلغاء الفلاتر</button>
+ </div>
+ <div class="kpis k6" id="sK" style="margin-top:14px"></div>
+ <div class="grid gsk">
+  <div class="card" id="skCard">
+   <div class="tbar"><h2><i style="--c:var(--teal)"></i>تدفق استهلاك الديزل — الحركة / السكون</h2><div class="skm"><span>سُمك التدفق حسب:</span><span id="skM"></span></div></div>
+   <div class="hint">لترات السكون = ساعات السكون × 3 لتر، وقيمتها × 1.55 ر.س • مرّر على أي تدفق للتفاصيل</div>
+   <div class="skw"><div class="sk" id="sSk"></div></div>
+  </div>
+  <div class="card kmc"><h2><i style="--c:var(--gold)"></i>الممشي طبقاً للتعبئة / الممشي الفعلي</h2><div class="hint">مقارنة الممشي حسب التعبئة بالممشي الفعلي لكل تريلا</div>
+   <div class="legend kml"><span style="--c:var(--green)">الممشي الفعلي أعلى (توفير)</span><span style="--c:var(--red)">الممشي طبقاً للتعبئة أعلى (خسارة)</span></div>
+   <div class="kmb">
+    <h3 class="sh">العدد</h3><div class="hb" id="sKm"></div>
+    <h3 class="sh sh2">القيمة (قيمة الاستهلاك الزائد)</h3><div class="hb" id="sKmV"></div>
+   </div></div>
+ </div>
+ <div class="grid"><div class="card">
+  <div class="tbar"><h2><i style="--c:var(--blue)"></i>بيان التريلات — <span id="tTT"></span></h2><div class="dvb" id="tDevB"></div><button class="xbtn" id="tXl" type="button" title="تصدير الصفوف المعروضة إلى ملف Excel">⬇ تصدير Excel</button><input type="search" id="tQ" placeholder="ابحث بكود التريلا..."></div>
+  <div class="tbl-wrap"><table id="tT"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+ </div></div>
+</section>
+
+
+
+<footer>اعداد التقرير: حازم حسن</footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const ALL={"months":[{"key":"2026-11","label":"نوفمبر 2026","cars":[{"code":"14103-سابك","loc":"خارج الشركة","lit":4700.27,"dz":7313.62,"inv":8451.91,"mv":217.0,"idle":220.0,"dzIdle":1023.0,"kmFill":11882.4,"kmAct":12095.0,"xsL":-72.3,"xsV":-129.97,"rate":2.573,"dev":"مرتفع","cmp":"الممشي الفعلي اعلي"},{"code":"1499-سابك","loc":"خارج الشركة","lit":5003.29,"dz":7785.12,"inv":9000.0,"mv":181.0,"idle":247.0,"dzIdle":1148.55,"kmFill":12535.4,"kmAct":12422.0,"xsL":38.6,"xsV":69.36,"rate":2.483,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14102-سابك","loc":"خارج الشركة","lit":4770.22,"dz":7422.46,"inv":8608.6,"mv":180.0,"idle":171.0,"dzIdle":795.15,"kmFill":12520.5,"kmAct":11555.0,"xsL":328.3,"xsV":592.44,"rate":2.422,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14101-سابك","loc":"خارج الشركة","lit":4669.11,"dz":7265.14,"inv":8443.73,"mv":201.0,"idle":172.0,"dzIdle":799.8,"kmFill":12214.3,"kmAct":11669.0,"xsL":185.4,"xsV":335.3,"rate":2.499,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14104-سابك","loc":"خارج الشركة","lit":4622.84,"dz":7193.14,"inv":8339.76,"mv":195.0,"idle":181.0,"dzIdle":841.65,"kmFill":11998.8,"kmAct":12086.0,"xsL":-29.6,"xsV":-53.48,"rate":2.614,"dev":"مرتفع قليلا","cmp":"الممشي الفعلي اعلي"},{"code":"14105-سابك","loc":"خارج الشركة","lit":4652.98,"dz":7240.04,"inv":8411.41,"mv":178.0,"idle":237.0,"dzIdle":1102.05,"kmFill":11593.4,"kmAct":12035.0,"xsL":-150.2,"xsV":-271.46,"rate":2.587,"dev":"مرتفع","cmp":"الممشي الفعلي اعلي"},{"code":"14121-سابك","loc":"خارج الشركة","lit":4074.68,"dz":6340.2,"inv":7351.42,"mv":170.0,"idle":166.0,"dzIdle":771.9,"kmFill":10519.0,"kmAct":10824.0,"xsL":-103.7,"xsV":-187.09,"rate":2.656,"dev":"مرتفع قليلا","cmp":"الممشي الفعلي اعلي"},{"code":"14114-سابك","loc":"خارج الشركة","lit":3707.5,"dz":5768.87,"inv":6685.81,"mv":135.0,"idle":119.0,"dzIdle":553.35,"kmFill":9853.8,"kmAct":8973.0,"xsL":299.5,"xsV":540.09,"rate":2.42,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14113-سابك","loc":"خارج الشركة","lit":4838.45,"dz":7528.63,"inv":8734.52,"mv":159.0,"idle":180.0,"dzIdle":837.0,"kmFill":12641.7,"kmAct":11252.0,"xsL":472.5,"xsV":853.04,"rate":2.326,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14116-سابك","loc":"خارج الشركة","lit":5196.9,"dz":8086.38,"inv":9382.67,"mv":173.0,"idle":241.0,"dzIdle":1120.65,"kmFill":13157.7,"kmAct":12412.0,"xsL":253.6,"xsV":457.8,"rate":2.388,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14118-سابك","loc":"خارج الشركة","lit":4475.83,"dz":6964.39,"inv":8069.97,"mv":156.0,"idle":126.0,"dzIdle":585.9,"kmFill":12051.7,"kmAct":10694.0,"xsL":461.7,"xsV":832.36,"rate":2.389,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14119-سابك","loc":"خارج الشركة","lit":4602.44,"dz":7161.4,"inv":8288.78,"mv":177.0,"idle":272.0,"dzIdle":1264.8,"kmFill":11135.9,"kmAct":12526.0,"xsL":-472.7,"xsV":-851.23,"rate":2.722,"dev":"مرتفع قليلا","cmp":"الممشي الفعلي اعلي"},{"code":"14115-سابك","loc":"خارج الشركة","lit":5070.31,"dz":7889.4,"inv":9142.88,"mv":184.0,"idle":264.0,"dzIdle":1227.6,"kmFill":12582.5,"kmAct":11376.0,"xsL":410.2,"xsV":739.75,"rate":2.244,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14120-سابك","loc":"خارج الشركة","lit":4977.5,"dz":7744.99,"inv":8991.57,"mv":167.0,"idle":271.0,"dzIdle":1260.15,"kmFill":12247.8,"kmAct":11940.0,"xsL":104.7,"xsV":189.06,"rate":2.399,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1449-108","loc":"داخل الشركة","lit":4165.94,"dz":6482.2,"inv":7306.31,"mv":139.0,"idle":136.0,"dzIdle":632.4,"kmFill":11052.1,"kmAct":9245.0,"xsL":614.5,"xsV":1077.64,"rate":2.219,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1471-سابك","loc":"خارج الشركة","lit":4145.72,"dz":6450.74,"inv":7470.77,"mv":137.0,"idle":163.0,"dzIdle":757.95,"kmFill":10754.4,"kmAct":9470.0,"xsL":436.7,"xsV":787.0,"rate":2.284,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1469-سابك","loc":"خارج الشركة","lit":5052.5,"dz":7861.69,"inv":9101.96,"mv":171.0,"idle":151.0,"dzIdle":702.15,"kmFill":13527.1,"kmAct":10536.9,"xsL":1016.7,"xsV":1831.63,"rate":2.085,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1477-سابك","loc":"خارج الشركة","lit":5410.36,"dz":8418.52,"inv":9769.62,"mv":183.0,"idle":286.0,"dzIdle":1329.9,"kmFill":13388.5,"kmAct":11858.0,"xsL":520.4,"xsV":939.7,"rate":2.192,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14117-سابك","loc":"خارج الشركة","lit":4445.3,"dz":6916.89,"inv":7999.43,"mv":58.0,"idle":82.0,"dzIdle":381.3,"kmFill":12350.1,"kmAct":11300.0,"xsL":357.1,"xsV":642.56,"rate":2.542,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14100-سابك","loc":"خارج الشركة","lit":3987.66,"dz":6204.8,"inv":7210.0,"mv":172.0,"idle":124.0,"dzIdle":576.6,"kmFill":10633.7,"kmAct":10942.0,"xsL":-104.8,"xsV":-189.56,"rate":2.744,"dev":"مرتفع قليلا","cmp":"الممشي الفعلي اعلي"},{"code":"1480-سابك","loc":"خارج الشركة","lit":4011.62,"dz":6242.08,"inv":7254.54,"mv":149.0,"idle":196.0,"dzIdle":911.4,"kmFill":10068.9,"kmAct":9711.0,"xsL":121.7,"xsV":220.05,"rate":2.421,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1470-سابك","loc":"خارج الشركة","lit":3547.36,"dz":5519.69,"inv":6378.73,"mv":122.0,"idle":152.0,"dzIdle":706.8,"kmFill":9091.7,"kmAct":7131.6,"xsL":666.5,"xsV":1198.42,"rate":2.01,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1481-سابك","loc":"خارج الشركة","lit":4981.25,"dz":7750.82,"inv":8973.0,"mv":222.0,"idle":196.0,"dzIdle":911.4,"kmFill":12920.5,"kmAct":12633.8,"xsL":97.5,"xsV":175.63,"rate":2.536,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1490-سابك","loc":"خارج الشركة","lit":4662.8,"dz":7255.32,"inv":8403.52,"mv":160.0,"idle":211.0,"dzIdle":981.15,"kmFill":11851.6,"kmAct":10697.1,"xsL":392.6,"xsV":707.5,"rate":2.294,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1465-سابك","loc":"خارج الشركة","lit":4107.95,"dz":6391.97,"inv":7422.26,"mv":165.0,"idle":155.0,"dzIdle":720.75,"kmFill":10713.9,"kmAct":10883.0,"xsL":-57.5,"xsV":-103.88,"rate":2.649,"dev":"مرتفع قليلا","cmp":"الممشي الفعلي اعلي"},{"code":"1474-سابك","loc":"خارج الشركة","lit":5433.25,"dz":8454.14,"inv":9758.91,"mv":171.0,"idle":145.0,"dzIdle":674.25,"kmFill":14699.9,"kmAct":10559.3,"xsL":1407.9,"xsV":2528.74,"rate":1.943,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1468-108","loc":"داخل الشركة","lit":4676.66,"dz":7276.88,"inv":8371.23,"mv":211.0,"idle":135.0,"dzIdle":627.75,"kmFill":12563.0,"kmAct":12562.3,"xsL":0.2,"xsV":0.4,"rate":2.686,"dev":"مرتفع قليلا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14123-سطحة","loc":"داخل الشركة","lit":2961.87,"dz":4608.67,"inv":5333.33,"mv":117.0,"idle":105.0,"dzIdle":488.25,"kmFill":7784.4,"kmAct":6680.0,"xsL":375.5,"xsV":676.21,"rate":2.255,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1496-سطحة","loc":"داخل الشركة","lit":2659.14,"dz":4137.62,"inv":4774.65,"mv":128.0,"idle":135.0,"dzIdle":627.75,"kmFill":6629.4,"kmAct":6889.0,"xsL":-88.3,"xsV":-158.48,"rate":2.591,"dev":"مرتفع","cmp":"الممشي الفعلي اعلي"},{"code":"1493-ويل سايد","loc":"داخل الشركة","lit":5848.62,"dz":9100.45,"inv":10500.0,"mv":230.0,"idle":151.0,"dzIdle":702.15,"kmFill":15868.5,"kmAct":13974.4,"xsL":644.0,"xsV":1156.24,"rate":2.389,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1444-108","loc":"داخل الشركة","lit":1880.85,"dz":2926.6,"inv":1526.6,"mv":82.0,"idle":166.0,"dzIdle":771.9,"kmFill":4067.0,"kmAct":2537.5,"xsL":520.0,"xsV":422.1,"rate":1.349,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1495-108","loc":"داخل الشركة","lit":5727.25,"dz":8911.6,"inv":10251.8,"mv":244.0,"idle":85.0,"dzIdle":395.25,"kmFill":16093.9,"kmAct":15620.9,"xsL":160.8,"xsV":287.88,"rate":2.727,"dev":"مرتفع قليلا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14108-سطحة","loc":"داخل الشركة","lit":2942.88,"dz":4579.12,"inv":5297.13,"mv":119.0,"idle":82.0,"dzIdle":381.3,"kmFill":7931.5,"kmAct":6676.0,"xsL":426.9,"xsV":768.42,"rate":2.269,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1432-ويل سايد","loc":"داخل الشركة","lit":6506.02,"dz":10123.37,"inv":11687.81,"mv":259.0,"idle":113.0,"dzIdle":525.45,"kmFill":18137.2,"kmAct":17397.0,"xsL":251.7,"xsV":452.14,"rate":2.674,"dev":"مرتفع قليلا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1491-بلكر","loc":"داخل الشركة","lit":3155.06,"dz":4909.27,"inv":5685.65,"mv":180.0,"idle":154.0,"dzIdle":716.1,"kmFill":7920.3,"kmAct":19262.0,"xsL":-3856.4,"xsV":-6949.54,"rate":6.105,"dev":"منخفض جدا","cmp":"الممشي الفعلي اعلي"},{"code":"1483-ويل سايد","loc":"داخل الشركة","lit":6415.8,"dz":9982.98,"inv":11529.34,"mv":260.0,"idle":110.0,"dzIdle":511.5,"kmFill":17898.3,"kmAct":16740.0,"xsL":393.9,"xsV":707.77,"rate":2.609,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1434-ويل سايد","loc":"داخل الشركة","lit":6215.03,"dz":9670.59,"inv":11178.07,"mv":248.0,"idle":127.0,"dzIdle":590.55,"kmFill":17157.9,"kmAct":15584.5,"xsL":535.0,"xsV":962.19,"rate":2.508,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1452-ويل سايد","loc":"داخل الشركة","lit":4205.61,"dz":6543.93,"inv":7572.33,"mv":174.0,"idle":134.0,"dzIdle":623.1,"kmFill":11186.4,"kmAct":10567.0,"xsL":210.6,"xsV":379.22,"rate":2.513,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14110-ديزل","loc":"داخل الشركة","lit":2349.98,"dz":3656.57,"inv":4206.47,"mv":103.0,"idle":86.0,"dzIdle":399.9,"kmFill":6152.5,"kmAct":6705.0,"xsL":-187.9,"xsV":-336.26,"rate":2.853,"dev":"طبيعي","cmp":"الممشي الفعلي اعلي"},{"code":"1457-ويل سايد","loc":"داخل الشركة","lit":2385.06,"dz":3711.15,"inv":4271.26,"mv":104.0,"idle":46.0,"dzIdle":213.9,"kmFill":6608.6,"kmAct":6356.6,"xsL":85.7,"xsV":153.45,"rate":2.665,"dev":"مرتفع قليلا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1430-ويل سايد","loc":"داخل الشركة","lit":5085.37,"dz":7912.84,"inv":9128.53,"mv":241.0,"idle":117.0,"dzIdle":544.05,"kmFill":13923.8,"kmAct":15646.2,"xsL":-585.7,"xsV":-1051.29,"rate":3.077,"dev":"منخفض","cmp":"الممشي الفعلي اعلي"},{"code":"1455-ويل سايد","loc":"داخل الشركة","lit":3397.04,"dz":5285.79,"inv":6091.28,"mv":157.0,"idle":80.0,"dzIdle":372.0,"kmFill":9284.9,"kmAct":9710.8,"xsL":-144.8,"xsV":-259.7,"rate":2.859,"dev":"طبيعي","cmp":"الممشي الفعلي اعلي"},{"code":"1494-ويل سايد","loc":"داخل الشركة","lit":4081.41,"dz":6350.67,"inv":7337.73,"mv":168.0,"idle":100.0,"dzIdle":465.0,"kmFill":11121.1,"kmAct":10164.8,"xsL":325.2,"xsV":584.61,"rate":2.491,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1442-108","loc":"داخل الشركة","lit":4936.96,"dz":7681.91,"inv":8852.64,"mv":187.0,"idle":114.0,"dzIdle":530.1,"kmFill":13513.8,"kmAct":10964.0,"xsL":867.0,"xsV":1554.61,"rate":2.221,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1426-ويل سايد","loc":"داخل الشركة","lit":3996.25,"dz":6218.16,"inv":7221.75,"mv":189.0,"idle":126.0,"dzIdle":585.9,"kmFill":10641.3,"kmAct":10879.0,"xsL":-80.8,"xsV":-146.07,"rate":2.722,"dev":"مرتفع قليلا","cmp":"الممشي الفعلي اعلي"},{"code":"1466-108","loc":"داخل الشركة","lit":3058.29,"dz":4758.7,"inv":5492.61,"mv":98.0,"idle":102.0,"dzIdle":474.3,"kmFill":8094.5,"kmAct":6111.0,"xsL":674.4,"xsV":1211.25,"rate":1.998,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1482-108","loc":"داخل الشركة","lit":4120.08,"dz":6410.84,"inv":7379.7,"mv":212.0,"idle":115.0,"dzIdle":534.75,"kmFill":11102.5,"kmAct":11278.3,"xsL":-59.8,"xsV":-107.06,"rate":2.737,"dev":"مرتفع قليلا","cmp":"الممشي الفعلي اعلي"},{"code":"1463-108","loc":"داخل الشركة","lit":4423.34,"dz":6882.72,"inv":7945.62,"mv":0.0,"idle":0.0,"dzIdle":0.0,"kmFill":13009.0,"kmAct":9670.0,"xsL":1135.3,"xsV":2039.41,"rate":2.186,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1427-ويل سايد","loc":"داخل الشركة","lit":5627.9,"dz":8757.01,"inv":10119.35,"mv":237.0,"idle":99.0,"dzIdle":460.35,"kmFill":15678.2,"kmAct":15717.3,"xsL":-13.3,"xsV":-23.92,"rate":2.793,"dev":"طبيعي","cmp":"الممشي الفعلي اعلي"},{"code":"14106-ديزل","loc":"داخل الشركة","lit":336.92,"dz":524.25,"inv":603.08,"mv":29.0,"idle":36.0,"dzIdle":167.4,"kmFill":673.3,"kmAct":1787.0,"xsL":-378.7,"xsV":-677.86,"rate":5.304,"dev":"منخفض جدا","cmp":"الممشي الفعلي اعلي"},{"code":"ديزل - 14112","loc":"داخل الشركة","lit":2279.81,"dz":3547.38,"inv":4105.74,"mv":109.0,"idle":132.0,"dzIdle":613.8,"kmFill":5540.3,"kmAct":6309.0,"xsL":-261.4,"xsV":-470.72,"rate":2.767,"dev":"طبيعي","cmp":"الممشي الفعلي اعلي"},{"code":"1479- سابك","loc":"خارج الشركة","lit":4239.11,"dz":6596.06,"inv":7628.71,"mv":169.0,"idle":197.0,"dzIdle":916.05,"kmFill":10729.1,"kmAct":10395.3,"xsL":113.5,"xsV":204.25,"rate":2.452,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1472-سابك","loc":"خارج الشركة","lit":5874.53,"dz":9140.77,"inv":10246.92,"mv":204.0,"idle":105.0,"dzIdle":488.25,"kmFill":16350.6,"kmAct":12725.2,"xsL":1232.7,"xsV":2150.2,"rate":2.166,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1443-108","loc":"داخل الشركة","lit":2404.65,"dz":3741.64,"inv":4304.33,"mv":125.0,"idle":80.0,"dzIdle":372.0,"kmFill":6366.2,"kmAct":7314.0,"xsL":-322.3,"xsV":-576.84,"rate":3.042,"dev":"طبيعي","cmp":"الممشي الفعلي اعلي"},{"code":"1429-ويل سايد","loc":"داخل الشركة","lit":3321.87,"dz":5168.83,"inv":6000.0,"mv":157.0,"idle":114.0,"dzIdle":530.1,"kmFill":8763.8,"kmAct":9635.8,"xsL":-296.5,"xsV":-535.54,"rate":2.901,"dev":"طبيعي","cmp":"الممشي الفعلي اعلي"},{"code":"1492-ويل سايد","loc":"داخل الشركة","lit":1963.78,"dz":3055.64,"inv":3523.52,"mv":35.0,"idle":45.0,"dzIdle":209.25,"kmFill":5378.4,"kmAct":3989.0,"xsL":472.4,"xsV":847.67,"rate":2.031,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1464-108","loc":"داخل الشركة","lit":3737.74,"dz":5815.92,"inv":6690.54,"mv":196.0,"idle":87.0,"dzIdle":404.55,"kmFill":10225.1,"kmAct":10922.5,"xsL":-237.1,"xsV":-424.47,"rate":2.922,"dev":"طبيعي","cmp":"الممشي الفعلي اعلي"},{"code":"1451-108","loc":"داخل الشركة","lit":4111.41,"dz":6397.35,"inv":7359.43,"mv":209.0,"idle":91.0,"dzIdle":423.15,"kmFill":11288.8,"kmAct":12153.0,"xsL":-293.9,"xsV":-526.01,"rate":2.956,"dev":"طبيعي","cmp":"الممشي الفعلي اعلي"},{"code":"1428-ويل سايد","loc":"داخل الشركة","lit":4946.47,"dz":7696.71,"inv":8896.14,"mv":167.0,"idle":8.0,"dzIdle":37.2,"kmFill":14477.0,"kmAct":15458.4,"xsL":-333.7,"xsV":-600.16,"rate":3.125,"dev":"منخفض","cmp":"الممشي الفعلي اعلي"},{"code":"1445","loc":"داخل الشركة","lit":3660.0,"dz":5694.96,"inv":6549.2,"mv":158.0,"idle":102.0,"dzIdle":474.3,"kmFill":9864.1,"kmAct":13396.0,"xsL":-1200.9,"xsV":0.0,"rate":3.66,"dev":"منخفض جدا","cmp":"الممشي الفعلي اعلي"},{"code":"1450-108","loc":"داخل الشركة","lit":4397.1,"dz":6841.89,"inv":7876.59,"mv":243.0,"idle":140.0,"dzIdle":651.0,"kmFill":11696.7,"kmAct":12736.6,"xsL":-353.6,"xsV":-633.42,"rate":2.897,"dev":"طبيعي","cmp":"الممشي الفعلي اعلي"},{"code":"1433-ويل سايد","loc":"داخل الشركة","lit":6356.61,"dz":9890.89,"inv":11459.48,"mv":1.0,"idle":1.0,"dzIdle":4.65,"kmFill":18686.0,"kmAct":17400.3,"xsL":437.2,"xsV":788.08,"rate":2.737,"dev":"مرتفع قليلا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1459-ويل سايد","loc":"داخل الشركة","lit":1530.25,"dz":2381.07,"inv":394.25,"mv":0.0,"idle":0.0,"dzIdle":0.0,"kmFill":4500.5,"kmAct":3111.0,"xsL":472.4,"xsV":121.72,"rate":2.033,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1473-سابك","loc":"خارج الشركة","lit":5528.23,"dz":8601.93,"inv":10000.0,"mv":167.0,"idle":11.0,"dzIdle":51.15,"kmFill":16161.5,"kmAct":9640.4,"xsL":2217.3,"xsV":4010.86,"rate":1.744,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1448-سابك","loc":"خارج الشركة","lit":5005.1,"dz":7787.94,"inv":9037.69,"mv":182.0,"idle":143.0,"dzIdle":664.95,"kmFill":13458.3,"kmAct":10653.2,"xsL":953.8,"xsV":1722.26,"rate":2.128,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1498-سابك","loc":"خارج الشركة","lit":3742.25,"dz":5822.94,"inv":6698.61,"mv":145.0,"idle":83.0,"dzIdle":385.95,"kmFill":10273.6,"kmAct":8976.0,"xsL":441.2,"xsV":789.79,"rate":2.399,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14109-بلكر","loc":"داخل الشركة","lit":2833.42,"dz":4408.8,"inv":5100.83,"mv":121.0,"idle":146.0,"dzIdle":678.9,"kmFill":7044.9,"kmAct":7207.0,"xsL":-55.1,"xsV":-99.21,"rate":2.544,"dev":"مرتفع","cmp":"الممشي الفعلي اعلي"},{"code":"1476- 108","loc":"داخل الشركة","lit":6143.38,"dz":9559.1,"inv":11000.0,"mv":243.0,"idle":33.0,"dzIdle":153.45,"kmFill":17776.5,"kmAct":14523.3,"xsL":1106.2,"xsV":1980.63,"rate":2.364,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1478-108","loc":"داخل الشركة","lit":3493.74,"dz":5436.26,"inv":6253.8,"mv":123.0,"idle":70.0,"dzIdle":325.5,"kmFill":9657.5,"kmAct":7673.3,"xsL":674.7,"xsV":1207.65,"rate":2.196,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1441-108","loc":"داخل الشركة","lit":2457.24,"dz":3823.47,"inv":4414.71,"mv":99.0,"idle":94.0,"dzIdle":437.1,"kmFill":6397.4,"kmAct":4520.0,"xsL":638.3,"xsV":1146.86,"rate":1.839,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1435-ويل سايد","loc":"داخل الشركة","lit":3079.6,"dz":4791.86,"inv":5525.05,"mv":105.0,"idle":11.0,"dzIdle":51.15,"kmFill":8960.1,"kmAct":6537.0,"xsL":823.9,"xsV":1478.12,"rate":2.123,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1467-سابك","loc":"خارج الشركة","lit":4709.42,"dz":7327.86,"inv":8492.92,"mv":159.0,"idle":203.0,"dzIdle":943.95,"kmFill":12059.3,"kmAct":11073.6,"xsL":335.2,"xsV":604.44,"rate":2.351,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14111-ديزل","loc":"داخل الشركة","lit":2869.03,"dz":4464.21,"inv":5174.27,"mv":115.0,"idle":116.0,"dzIdle":539.4,"kmFill":7414.3,"kmAct":6778.0,"xsL":216.4,"xsV":390.22,"rate":2.362,"dev":"مرتفع","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1475-سابك","loc":"خارج الشركة","lit":6254.14,"dz":9731.44,"inv":11258.45,"mv":189.0,"idle":157.0,"dzIdle":730.05,"kmFill":17008.2,"kmAct":12399.2,"xsL":1567.2,"xsV":2821.14,"rate":1.983,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1431-ويل سايد","loc":"داخل الشركة","lit":4161.98,"dz":6476.04,"inv":7488.11,"mv":170.0,"idle":66.0,"dzIdle":306.9,"kmFill":11658.1,"kmAct":11324.3,"xsL":113.5,"xsV":204.18,"rate":2.721,"dev":"مرتفع قليلا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1485-لوبد","loc":"داخل الشركة","lit":3796.55,"dz":5907.43,"inv":5628.61,"mv":109.0,"idle":115.0,"dzIdle":534.75,"kmFill":10151.0,"kmAct":6840.0,"xsL":1125.8,"xsV":1669.08,"rate":1.802,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1484-لوبد","loc":"داخل الشركة","lit":3569.74,"dz":5554.52,"inv":6418.43,"mv":112.0,"idle":76.0,"dzIdle":353.4,"kmFill":9828.1,"kmAct":6608.0,"xsL":1094.9,"xsV":1968.62,"rate":1.851,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1436-لوبد","loc":"داخل الشركة","lit":5703.58,"dz":8874.77,"inv":8458.79,"mv":191.0,"idle":133.0,"dzIdle":618.45,"kmFill":15600.8,"kmAct":10836.0,"xsL":1620.1,"xsV":2402.74,"rate":1.9,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1488-لوبد","loc":"داخل الشركة","lit":6536.09,"dz":10170.16,"inv":11000.0,"mv":211.0,"idle":118.0,"dzIdle":548.7,"kmFill":18181.5,"kmAct":11317.0,"xsL":2334.1,"xsV":3928.17,"rate":1.731,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1447-لوبد","loc":"داخل الشركة","lit":1792.75,"dz":2789.52,"inv":3218.1,"mv":49.0,"idle":41.0,"dzIdle":190.65,"kmFill":4910.7,"kmAct":3010.0,"xsL":646.3,"xsV":1160.13,"rate":1.679,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14107-سطحة","loc":"داخل الشركة","lit":2010.16,"dz":3127.81,"inv":3598.18,"mv":96.0,"idle":148.0,"dzIdle":688.2,"kmFill":4606.1,"kmAct":6107.0,"xsL":-510.3,"xsV":-913.52,"rate":3.038,"dev":"طبيعي","cmp":"الممشي الفعلي اعلي"},{"code":"1489-لوبد","loc":"داخل الشركة","lit":2427.29,"dz":3776.86,"inv":3847.75,"mv":104.0,"idle":119.0,"dzIdle":553.35,"kmFill":6088.7,"kmAct":5418.0,"xsL":228.1,"xsV":361.52,"rate":2.232,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"14122-سابك","loc":"خارج الشركة","lit":4779.1,"dz":7436.28,"inv":8620.05,"mv":172.0,"idle":192.0,"dzIdle":892.8,"kmFill":12361.3,"kmAct":10763.0,"xsL":543.5,"xsV":980.24,"rate":2.252,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1437-لوبد","loc":"داخل الشركة","lit":3757.16,"dz":5846.14,"inv":6262.45,"mv":104.0,"idle":65.0,"dzIdle":302.25,"kmFill":10476.3,"kmAct":6649.0,"xsL":1301.4,"xsV":2169.12,"rate":1.77,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1446-لوبد","loc":"داخل الشركة","lit":2959.29,"dz":4604.66,"inv":3704.04,"mv":124.0,"idle":133.0,"dzIdle":618.45,"kmFill":7529.8,"kmAct":5681.0,"xsL":628.6,"xsV":786.84,"rate":1.92,"dev":"مرتفع جدا","cmp":"الممشي طبقا للتعبئة اعلي"},{"code":"1497-سطحة","loc":"داخل الشركة","lit":1936.79,"dz":3013.65,"inv":3484.64,"mv":118.0,"idle":88.0,"dzIdle":409.2,"kmFill":4919.7,"kmAct":6393.0,"xsL":-501.0,"xsV":-901.32,"rate":3.301,"dev":"منخفض","cmp":"الممشي الفعلي اعلي"},{"code":"لوبد - سطحة 4334","loc":"داخل الشركة","lit":1962.44,"dz":3053.56,"inv":3523.54,"mv":0.0,"idle":0.0,"dzIdle":0.0,"kmFill":5771.5,"kmAct":8073.0,"xsL":-782.5,"xsV":0.0,"rate":4.114,"dev":"منخفض جدا","cmp":"الممشي الفعلي اعلي"}]}]};
+let MI=ALL.months.length-1,D=ALL.months[MI],P=MI>0?ALL.months[MI-1]:null;
+const $=id=>document.getElementById(id);
+const CS=getComputedStyle(document.documentElement), C=k=>CS.getPropertyValue('--'+k).trim();
+const fmt=(n,d=0)=>(+n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sar=n=>Math.abs(n)>=1e6?fmt(n/1e6,2)+' م':Math.abs(n)>=1e4?fmt(n/1e3,1)+' ألف':fmt(n,0);
+const pct=(v,d=1)=>v==null||!isFinite(v)?'—':(v*100).toFixed(d)+'%';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const sum=(a,k)=>a.reduce((s,x)=>s+(typeof k==='function'?k(x):x[k]),0);
+const tip=$('tip');
+function showTip(e,h){tip.innerHTML=h;tip.style.display='block';const w=tip.offsetWidth,hh=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+hh>innerHeight-8)y=e.clientY-hh-14;tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.style.display='none'}
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches, DUR=700, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+const PL=()=>P?P.label.split(' ')[0]:'';
+/* الفرق عن الشهر السابق: goodUp=true يعني الزيادة كويسة، false يعني النقص كويس، null محايد */
+
+function dl(cur,prev,goodUp,f=v=>fmt(v)){if(!P||prev==null||!isFinite(prev))return '';const d=cur-prev;
+ if(Math.abs(d)<1e-9)return `<div class="dl">= بدون تغيير عن ${PL()}</div>`;const up=d>0,g=goodUp==null?'':(up===goodUp?'gd':'bd');
+ const pp=prev?` (${pct(Math.abs(d)/Math.abs(prev),0)})`:'';return `<div class="dl ${g}">${up?'▲':'▼'} ${f(Math.abs(d))}${pp} <span>عن ${PL()}</span></div>`}
+function dlP(cur,prev,goodUp){if(!P||prev==null||!isFinite(prev))return '';const d=(cur-prev)*100;if(Math.abs(d)<.05)return ` • <span class="dl">= ${PL()}</span>`;
+ const up=d>0,g=goodUp==null?'':(up===goodUp?'gd':'bd');return ` • <span class="dl ${g}" style="display:inline">${up?'▲':'▼'} ${Math.abs(d).toFixed(1)} نقطة عن ${PL()}</span>`}
+
+/* ---------- أدوات مشتركة ---------- */
+function gauge(v,col){
+ const W=260,H=158,cx=W/2,cy=H-30,Rr=104,th=Rr*.27,r0=Rr-th;
+ const ang=f=>Math.PI*(1-Math.max(0,Math.min(1,f)));const P=(rad,a)=>[cx+rad*Math.cos(a),cy-rad*Math.sin(a)];
+ const band=(f0,f1)=>{const a0=ang(f0),a1=ang(f1),[x0,y0]=P(Rr,a0),[x1,y1]=P(Rr,a1),[x2,y2]=P(r0,a1),[x3,y3]=P(r0,a0);return `M${x0},${y0} A${Rr},${Rr} 0 0 1 ${x1},${y1} L${x2},${y2} A${r0},${r0} 0 0 0 ${x3},${y3} Z`};
+ let h=`<path d="${band(0,1)}" fill="${C('line2')}"/>`;if(v>0.001)h+=`<path d="${band(0,Math.min(1,v))}" fill="${col}"/>`;
+ h+=`<text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="34" font-weight="800" fill="${col}">${pct(v)}</text><text x="${cx-Rr+th/2}" y="${cy+18}" text-anchor="middle" font-size="11" fill="${C('mut')}">0%</text><text x="${cx+Rr-th/2}" y="${cy+18}" text-anchor="middle" font-size="11" fill="${C('mut')}">100%</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}">${h}</svg>`}
+function animGauge(host,v,col){if(host.__raf)cancelAnimationFrame(host.__raf);const fv=host.__v??0;host.__v=v;
+ if(REDUCED||fv===v){host.innerHTML=gauge(v,col);return}const t0=performance.now();
+ const step=now=>{const k=Math.min(1,(now-t0)/DUR);host.innerHTML=gauge(fv+(v-fv)*ease(k),col);host.__raf=k<1?requestAnimationFrame(step):0};host.__raf=requestAnimationFrame(step)}
+function kcards(host,K){$(host).innerHTML=K.map(([t,v,c,d])=>`<div class="kpi" style="--c:${c}"><div class="t">${t}</div><div class="v">${v}</div><div class="d">${d||''}</div></div>`).join('')}
+function gcards(host,G){const el=$(host);if(el.children.length!==G.length)el.innerHTML=G.map(()=>`<div class="gc"><span class="tag"></span><div class="gt"></div><div class="gs"></div><div class="ft"></div></div>`).join('');
+ G.forEach(([t,s,v,c,ft,tag],i)=>{const g=el.children[i];g.style.setProperty('--c',c);g.querySelector('.gt').innerHTML=`${t}<small>${s}</small>`;g.querySelector('.ft').innerHTML=ft;
+  g.querySelector('.tag').style.display='none';if(tag)g.querySelector('.ft').innerHTML=ft+` • <span style="color:${C('gold')}">${tag}</span>`;animGauge(g.querySelector('.gs'),v,c)})}
+/* rows: [{key,name,sub,parts:[[v,color,label]],val,valSub,sel,dim,tipH}] */
+function hbars(host,rows,max,onClick){const rowMax=max==='row';max=rowMax?1:(max||Math.max(1,...rows.map(r=>sum(r.parts,p=>p[0]))));
+ $(host).innerHTML=rows.map((r,i)=>`<div class="hr ${onClick?'ck':''} ${r.sel?'sel':''} ${r.dim?'dim':''}" data-i="${i}"><div class="nm">${esc(r.name)}${r.sub?`<small>${esc(r.sub)}</small>`:''}</div>
+  <div class="tr">${r.parts.map(([v,c])=>{const m=rowMax?Math.max(1,sum(r.parts,p=>p[0])):max;return v>0?`<div style="width:${(v/m*100).toFixed(2)}%;background:${c}"></div>`:''}).join('')}</div><div class="vv">${r.val}${r.valSub?`<small>• ${r.valSub}</small>`:''}</div></div>`).join('');
+ $(host).querySelectorAll('.hr').forEach(el=>{const r=rows[+el.dataset.i];if(onClick)el.onclick=()=>{hideTip();onClick(r)};if(r.tipH){el.onmousemove=e=>showTip(e,r.tipH);el.onmouseleave=hideTip}})}
+function sortable(tid,cols,rows,S,rowHtml,foot,rerender){
+ const k=S.k;rows.sort((a,b)=>{const va=a[k],vb=b[k];return(va>vb?1:va<vb?-1:0)*S.d});
+ $(tid).tHead.innerHTML='<tr>'+cols.map(([k2,l,n])=>`<th class="${n?'n':''}" data-k="${k2}">${l}${S.k===k2?(S.d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>';
+ $(tid).tBodies[0].innerHTML=rows.map(rowHtml).join('');$(tid).tFoot.innerHTML=foot;
+ $(tid).tHead.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k2=th.dataset.k;if(S.k===k2)S.d=-S.d;else{S.k=k2;S.d=typeof rows[0]?.[k2]==='string'?1:-1}rerender()})}
+
+/* ===== تصدير Excel (‎.xlsx‎) بدون مكتبات خارجية ===== */
+const XL=(()=>{const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+ const enc=new TextEncoder(),esx=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ function zip(files){const parts=[],cen=[];let off=0;const u16=v=>[v&255,(v>>8)&255],u32=v=>[v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];
+  files.forEach(([name,txt])=>{const nb=enc.encode(name),db=enc.encode(txt),c=CRC(db);
+   const lh=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)]);
+   parts.push(lh,nb,db);cen.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+   off+=lh.length+nb.length+db.length});
+  const cs=cen.reduce((a,b)=>a+b.length,0);parts.push(...cen,new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cs),...u32(off),...u16(0)]));
+  return new Blob(parts,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+ const col=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s};
+ /* cols: [عنوان, نوع: 's' نص | 'n' رقم صحيح | 'd' رقم عشري, عرض] */
+ return function(fname,sheet,title,cols,rows){
+  let r=1,x='';const cell=(c,v,t,st)=>{const ref=col(c)+r;if(v==null||v==='')return `<c r="${ref}" s="${st}"/>`;return t==='s'?`<c r="${ref}" s="${st}" t="inlineStr"><is><t>${esx(v)}</t></is></c>`:`<c r="${ref}" s="${st}"><v>${+v}</v></c>`};
+  x+=`<row r="${r}" ht="24" customHeight="1">${cell(0,title,'s',3)}</row>`;r++;
+  x+=`<row r="${r}" ht="22" customHeight="1">${cols.map((c,i)=>cell(i,c[0],'s',1)).join('')}</row>`;const hr=r;r++;
+  rows.forEach(row=>{x+=`<row r="${r}">${cols.map((c,i)=>cell(i,row[i],c[1],c[1]==='s'?0:c[1]==='d'?4:2)).join('')}</row>`;r++});
+  const last=col(cols.length-1);
+  const ws=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${last}${r-1}"/><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="${hr}" topLeftCell="A${hr+1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${cols.map((c,i)=>`<col min="${i+1}" max="${i+1}" width="${c[2]||14}" customWidth="1"/>`).join('')}</cols><sheetData>${x}</sheetData><autoFilter ref="A${hr}:${last}${r-1}"/><mergeCells count="1"><mergeCell ref="A1:${last}1"/></mergeCells><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+  const st=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts><fonts count="3"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FF000000"/><name val="Arial"/></font><font><b/><sz val="13"/><color rgb="FF1F4E79"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFC000"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"><color rgb="FFD9D9D9"/></left><right style="thin"><color rgb="FFD9D9D9"/></right><top style="thin"><color rgb="FFD9D9D9"/></top><bottom style="thin"><color rgb="FFD9D9D9"/></bottom></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="5"><xf xfId="0" fontId="0" borderId="1" applyBorder="1"><alignment horizontal="right" vertical="center"/></xf><xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf fontId="0" borderId="1" numFmtId="3" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf><xf fontId="2" applyFont="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf><xf fontId="0" borderId="1" numFmtId="164" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const wb=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets><sheet name="${esx(sheet)}" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'${esx(sheet)}'!$A$${hr}:$${last}$${r-1}</definedName></definedNames></workbook>`;
+  const blob=zip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+   ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+   ['xl/workbook.xml',wb],['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+   ['xl/worksheets/sheet1.xml',ws],['xl/styles.xml',st]]);
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return blob}})();
+
+
+/* ================= الديزل ================= */
+const DEVO=['منخفض جدا','منخفض','طبيعي','مرتفع قليلا','مرتفع','مرتفع جدا','بيانات غير مكتملة'];
+const DEVC=()=>({'منخفض جدا':C('green'),'منخفض':C('teal'),'طبيعي':C('blue'),'مرتفع قليلا':C('gold'),'مرتفع':C('orange'),'مرتفع جدا':C('red'),'بيانات غير مكتملة':C('grey')});
+const HIC=['مرتفع','مرتفع قليلا','مرتفع جدا'];
+const LOCO=['داخل الشركة','خارج الشركة'], LOCC=()=>({'داخل الشركة':C('blue'),'خارج الشركة':C('purple')});
+const LOSS='الممشي طبقا للتعبئة اعلي', SAVE='الممشي الفعلي اعلي';
+let CF={loc:null,dev:null,q:''}, TS_={k:'xsV',d:-1}, CC_={k:'dL',d:-1}, CQ='';
+const pred=c=>(!CF.loc||c.loc===CF.loc)&&(!CF.dev||c.dev===CF.dev);
+const sc=()=>D.cars.filter(pred), pc=()=>P?P.cars.filter(pred):null;
+const lossV=a=>sum(a,c=>c.cmp===LOSS?Math.max(0,c.xsV||0):0), saveV=a=>-sum(a,c=>c.cmp===SAVE?Math.min(0,c.xsV||0):0);
+const rateF=a=>{const k=a.filter(c=>c.kmAct>0&&c.lit>0),l=sum(k,'lit');return l?sum(k,'kmAct')/l:0};
+const hiN=a=>a.filter(c=>HIC.includes(c.dev)).length;
+function MX(a){if(!a)return null;const n=a.length,lit=sum(a,'lit'),dz=sum(a,'dz'),mv=sum(a,'mv'),idle=sum(a,'idle'),dzI=sum(a,'dzIdle');
+ return {n,lit,dz,mv,idle,dzI,dzM:dz-dzI,km:sum(a,c=>c.kmAct||0),kmF:sum(a,c=>c.kmFill||0),rate:rateF(a),avg:n?lit/n:0,hi:hiN(a),hiR:n?hiN(a)/n:0,
+  loss:lossV(a),nLoss:a.filter(c=>c.cmp===LOSS).length,save:saveV(a),nSave:a.filter(c=>c.cmp===SAVE).length,net:sum(a,c=>c.xsV||0),
+  idleR:mv+idle?idle/(mv+idle):0,dzIr:dz?dzI/dz:0,inv:sum(a,c=>c.inv||0),nInv:a.filter(c=>c.inv).length}}
+const sgn=v=>`<span class="chg">${v<0?'−':''}${fmt(Math.abs(v))}</span>`;
+
+function badges(){}
+
+function sChips(){
+ $('fLoc').innerHTML=`<button class="chip ${!CF.loc?'on':''}" data-v="">الكل</button>`+LOCO.map(l=>`<button class="chip ${CF.loc===l?'on':''}" data-v="${l}" style="--c:${LOCC()[l]}"><i></i>${l}</button>`).join('');
+ $('fLoc').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{CF.loc=b.dataset.v||null;sRender()});
+ const pre=D.cars.filter(c=>!CF.loc||c.loc===CF.loc),dc=d=>pre.filter(c=>c.dev===d).length,O=DEVO.filter(d=>dc(d)||CF.dev===d);
+ $('fDev').innerHTML=`<option value="">كل الفئات (${pre.length})</option>`+O.map(d=>`<option value="${d}" ${CF.dev===d?'selected':''}>${d} (${dc(d)})</option>`).join('');
+ $('fDev').classList.toggle('on',!!CF.dev)}
+$('fDev').onchange=e=>{CF.dev=e.target.value||null;sRender()};
+$('sReset').onclick=()=>{CF={loc:null,dev:null,q:CF.q};sRender()};
+
+function sRender(){
+ sChips();const R=sc(),Q=pc(),m=MX(R),q=MX(Q),n=R.length,f=!!(CF.loc||CF.dev);
+ kcards('sK',[
+  ['عدد التريلات',fmt(n)+'<small>تريلا</small>',C('tx'),f?`من إجمالي <b>${D.cars.length}</b> تريلا`:'إجمالي الأسطول'],
+  ['كمية الديزل',fmt(m.lit)+'<small>لتر</small>',C('teal'),`الحركة <b><bdi dir="ltr">${pct(m.lit?(m.lit-m.idle*3)/m.lit:0,0)}</bdi></b> • السكون <b><bdi dir="ltr">${pct(m.lit?m.idle*3/m.lit:0,0)}</bdi></b>`],
+  ['قيمة الديزل',fmt(m.dz)+'<small>ر.س</small>',C('orange'),`اللترات × 1.556 ر.س`],
+  ['قيمة الديزل شامل الضريبة',(m.nInv?fmt(m.inv):'—')+'<small>ر.س</small>',C('gold'),`المبلغ الفعلي لفاتورة الدريس شامل ضريبة <bdi dir="ltr">15%</bdi>`],
+  ['معدل اللتر للأسطول',m.rate.toFixed(2)+'<small>كم/لتر</small>',C('blue'),`المعدل الطبيعي: <bdi dir="ltr">2.76 – 3.06</bdi> كم/لتر`],
+  ['متوسط استهلاك التريلا',fmt(m.avg)+'<small>لتر</small>',C('orange'),`متوسط القيمة: <b>${fmt(n?m.dz/n:0)}</b> ر.س للتريلا`]]);
+ SKL=m;sankey();
+ /* الممشي */
+ const KM=[['الممشي الفعلي أعلى',SAVE,C('green')],['الممشي طبقاً للتعبئة أعلى',LOSS,C('red')],['بيانات غير مكتملة','بيانات غير مكتملة',C('grey')]];
+ const KG=KM.slice(0,2).map(([l,k,c])=>{const g=R.filter(x=>x.cmp===k);return{l,c,g,n:g.length,lit:sum(g,'lit'),dz:sum(g,'dz'),v:sum(g,x=>x.xsV||0)}});
+ const tipK=o=>`<b>${o.l}</b><br>عدد التريلات: <b>${o.n}</b><br>كمية الديزل: <b>${fmt(o.lit)}</b> لتر<br>قيمة الديزل: <b>${fmt(o.dz)}</b> ر.س<br>قيمة الاستهلاك الزائد: <bdi dir="ltr">${fmt(o.v)}</bdi> ر.س<br>معدل اللتر: <b>${rateF(o.g).toFixed(2)}</b> كم/لتر`;
+ const inc=R.filter(x=>x.cmp==='بيانات غير مكتملة');
+ hbars('sKm',KG.map(o=>({name:o.l,parts:[[o.n,o.c]],val:o.n,valSub:pct(n?o.n/n:0,0),tipH:tipK(o)})).concat(inc.length?[{name:'بيانات غير مكتملة',parts:[[inc.length,C('grey')]],val:inc.length,valSub:pct(inc.length/n,0),tipH:`<b>بيانات غير مكتملة</b><br>${inc.map(x=>esc(x.code)).join('، ')}`}]:[]));
+ hbars('sKmV',KG.map(o=>({name:o.l,sub:o.v<0?'توفير':'خسارة',parts:[[Math.abs(o.v),o.v<0?C('green'):C('red')]],val:`${sgn(o.v)} ر.س`,tipH:tipK(o)})));
+ $('sReset').classList.toggle('show',f);
+ tRender();
+}
+
+/* ================= مخطط سانكي ================= */
+let SKM='lit',SKL=null;
+const SKD=[['lit','كمية الديزل'],['dz','قيمة الديزل'],['hrs','عدد الساعات']];
+function sankey(){const m=SKL;if(!m)return;
+ $('skM').innerHTML=SKD.map(([k,l])=>`<button class="chip ${SKM===k?'on':''}" data-m="${k}">${l}</button>`).join('');
+ $('skM').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{SKM=b.dataset.m;sankey()});
+ const litI=m.idle*3,litM=m.lit-litI,hrs=m.mv+m.idle;
+ const V={lit:[litM,litI],dz:[m.dzM,m.dzI],hrs:[m.mv,m.idle]}[SKM],T=V[0]+V[1]||1,sh=[V[0]/T,V[1]/T];
+ const host=$('sSk'),W=Math.max(600,host.clientWidth||600),cw=198,nw=14,gp=10,top=26,Hs=230,gR=62;
+ const hM=Math.max(6,sh[0]*Hs),hI=Math.max(6,sh[1]*Hs),yM=top,yI=top+hM+gR,yT=top+(hM+gR+hI-(hM+hI))/2,H=Math.max(yI+hI/2+86,yT+hM+hI+26,yM+hM/2+140);
+ const xT=cw+gp,xR=W-cw-gp-nw,x0=xT+nw,x1=xR,xm=(x0+x1)/2;
+ const band=(a0,a1,b0,b1)=>`M${x0},${a0} C${xm},${a0} ${xm},${b0} ${x1},${b0} L${x1},${b1} C${xm},${b1} ${xm},${a1} ${x0},${a1} Z`;
+ const cN=C('tx'),cM=C('blue'),cI=C('orange');
+ const lbl=(y0,h,p,col)=>{const cy=y0+h/2;return h>=26?`<text x="${xm}" y="${cy}" dy="0.36em" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${pct(p,1)}</text>`:`<text x="${xm}" y="${y0-9}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${col}">${pct(p,1)}</text>`};
+ const tipM=`<b style="color:${cM}">الحركة</b><br>عدد الساعات: <b>${fmt(m.mv)}</b> (${pct(m.mv/(hrs||1),1)})<br>كمية الديزل: <b>${fmt(litM)}</b> لتر (${pct(litM/(m.lit||1),1)})<br>قيمة الديزل: <b>${fmt(m.dzM)}</b> ر.س (${pct(m.dzM/(m.dz||1),1)})`;
+ const tipI=`<b style="color:${cI}">السكون</b><br>عدد الساعات: <b>${fmt(m.idle)}</b> (${pct(m.idle/(hrs||1),1)})<br>كمية الديزل: <b>${fmt(litI)}</b> لتر (${pct(litI/(m.lit||1),1)})<br>قيمة الديزل: <b>${fmt(m.dzI)}</b> ر.س (${pct(m.dzI/(m.dz||1),1)})`;
+ const svg=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="مخطط سانكي لتوزيع الديزل بين الحركة والسكون">
+  <defs><linearGradient id="gM" x1="0" x2="1"><stop offset="0" stop-color="${cN}" stop-opacity=".55"/><stop offset="1" stop-color="${cM}" stop-opacity=".85"/></linearGradient>
+  <linearGradient id="gI" x1="0" x2="1"><stop offset="0" stop-color="${cN}" stop-opacity=".55"/><stop offset="1" stop-color="${cI}" stop-opacity=".9"/></linearGradient>
+  <filter id="skS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#14213D" flood-opacity=".25"/></filter></defs>
+  <path class="fl" id="flM" d="${band(yT,yT+hM,yM,yM+hM)}" fill="url(#gM)" opacity=".8"/>
+  <path class="fl" id="flI" d="${band(yT+hM,yT+hM+hI,yI,yI+hI)}" fill="url(#gI)" opacity=".8"/>
+  <rect x="${xT}" y="${yT}" width="${nw}" height="${hM+hI}" rx="5" fill="${cN}" filter="url(#skS)"/>
+  <rect x="${xR}" y="${yM}" width="${nw}" height="${hM}" rx="5" fill="${cM}" filter="url(#skS)"/>
+  <rect x="${xR}" y="${yI}" width="${nw}" height="${hI}" rx="5" fill="${cI}" filter="url(#skS)"/>
+  ${lbl(yM+(yT-yM)/2,hM,sh[0],cM)}${lbl(yT+hM+(yI-yT-hM)/2,hI,sh[1],cI)}</svg>`;
+ const on=k=>SKM===k?' on':'',ps=(v,t)=>`<i><bdi dir="ltr">${pct(t?v/t:0,1)}</bdi></i>`;
+ const card=(x,y,col,title,head,rows)=>`<div class="skc" style="left:${x}px;top:${y}px;--c:${col}"><h4>${title}${head?`<em><bdi dir="ltr">${head}</bdi></em>`:''}</h4>${rows.map(([k,l,v,u,p])=>`<div class="r${on(k)}"><span>${l}</span><b>${v}<small>${u}</small>${p||''}</b></div>`).join('')}</div>`;
+ host.style.height=H+'px';
+ host.innerHTML=svg+
+  card(0,yT+(hM+hI)/2,cN,'إجمالي الأسطول','',[['n','عدد التريلات',fmt(m.n),'تريلا'],['lit','كمية استهلاك الديزل',fmt(m.lit),'لتر'],['dz','قيمة استهلاك الديزل',fmt(m.dz),'ر.س'],['hrs','إجمالي ساعات التشغيل',fmt(hrs),'ساعة']])+
+  card(W-cw,yM+hM/2,cM,'الحركة',pct(sh[0],1),[['hrs','عدد الساعات',fmt(m.mv),'ساعة',ps(m.mv,hrs)],['lit','كمية استهلاك الديزل',fmt(litM),'لتر',ps(litM,m.lit)],['dz','قيمة استهلاك الديزل',fmt(m.dzM),'ر.س',ps(m.dzM,m.dz)]])+
+  card(W-cw,yI+hI/2,cI,'السكون',pct(sh[1],1),[['hrs','عدد الساعات',fmt(m.idle),'ساعة',ps(m.idle,hrs)],['lit','كمية استهلاك الديزل',fmt(litI),'لتر',ps(litI,m.lit)],['dz','قيمة استهلاك الديزل',fmt(m.dzI),'ر.س',ps(m.dzI,m.dz)]]);
+ [['flM',tipM],['flI',tipI]].forEach(([id,h])=>{const p=host.querySelector('#'+id);p.onmousemove=e=>showTip(e,h);p.onmouseleave=hideTip});
+}
+let skR=0;addEventListener('resize',()=>{cancelAnimationFrame(skR);skR=requestAnimationFrame(sankey)});
+
+/* ================= بيان التريلات ================= */
+$('tQ').oninput=e=>{CF.q=e.target.value.trim();tRender()};
+$('tXl').onclick=()=>{const R=window._tR||[];if(!R.length)return;
+ const cols=[['كود التريلا','s',18],['الموقع','s',13],['ساعات الحركة','n',12],['ساعات السكون','d',12],['الديزل (لتر)','d',12],['قيمة الديزل (ر.س)','d',14],['ديزل السكون (ر.س)','d',14],['الممشي طبقاً للتعبئة (كم)','d',16],['الممشي الفعلي (كم)','n',14],['اللترات الزائدة','d',13],['قيمة الاستهلاك الزائد (ر.س)','d',16],['معدل اللتر (كم/لتر)','d',13],['وصف الانحراف','s',14]];
+ const rows=R.map(c=>[c.code,c.loc,c.mv,c.idle,c.lit,c.dz,c.dzIdle,c.kmFill||null,c.kmAct||null,c.xsL,c.xsV,c.rate||null,c.dev]);
+ const f=[CF.dev,CF.loc,CF.q&&('بحث '+CF.q)].filter(Boolean).join(' - ');
+ XL(`بيان الديزل - ${D.label}${f?' - '+f:''}.xlsx`,'بيان الديزل',`بيان الديزل — ${D.label}${f?' — '+f:''} (${R.length} تريلا)`,cols,rows)};
+function tRender(){
+ const R=sc().filter(c=>!CF.q||c.code.includes(CF.q)).map(c=>({...c}));
+ $('tTT').textContent=`${R.length} تريلا`;window._tR=R;
+ {const pre=D.cars.filter(c=>!CF.loc||c.loc===CF.loc),O=DEVO.filter(d=>pre.some(c=>c.dev===d));
+  $('tDevB').innerHTML=`<button class="chip${CF.dev?'':' on'}" data-d="">الكل <small>${pre.length}</small></button>`+O.map(d=>`<button class="chip${CF.dev===d?' on':''}" data-d="${d}" style="--c:${DEVC()[d]}"><i></i>${d} <small>${pre.filter(c=>c.dev===d).length}</small></button>`).join('');
+  $('tDevB').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{CF.dev=b.dataset.d||null;sRender()});}
+ const cols=[['code','كود التريلا'],['loc','الموقع'],['mv','ساعات<br>الحركة',1],['idle','ساعات<br>السكون',1],['lit','الديزل (لتر)',1],['dz','قيمة الديزل',1],['dzIdle','ديزل<br>السكون',1],['kmFill','الممشي طبقاً<br>للتعبئة (كم)',1],['kmAct','الممشي<br>الفعلي (كم)',1],['xsV','قيمة الاستهلاك<br>الزائد',1],['rate','معدل اللتر',1],['dev','الانحراف',1]];
+ const k=R.filter(c=>c.kmAct>0&&c.lit>0);
+ sortable('tT',cols,R,TS_,c=>`<tr><td><b>${esc(c.code)}</b></td><td><span class="bdg" style="--c:${LOCC()[c.loc]||C('grey')}">${c.loc}</span></td>
+  <td class="n">${fmt(c.mv)}</td><td class="n">${fmt(c.idle,1)}</td><td class="n">${fmt(c.lit)}</td><td class="n">${fmt(c.dz)}</td><td class="n">${fmt(c.dzIdle)}</td><td class="n">${c.kmFill?fmt(c.kmFill):'—'}</td><td class="n">${c.kmAct?fmt(c.kmAct):'—'}</td>
+  <td class="n" style="font-weight:700;color:${c.xsV>0?C('red'):c.xsV<0?C('green'):''}">${c.xsV?sgn(c.xsV):'—'}</td><td class="n">${c.rate?c.rate.toFixed(2):'—'}</td><td class="n"><span class="bdg" style="--c:${DEVC()[c.dev]}">${c.dev}</span></td></tr>`,
+  `<tr><td>الإجمالي (${R.length})</td><td></td><td class="n">${fmt(sum(R,'mv'))}</td><td class="n">${fmt(sum(R,'idle'),1)}</td><td class="n">${fmt(sum(R,'lit'))}</td><td class="n">${fmt(sum(R,'dz'))}</td><td class="n">${fmt(sum(R,'dzIdle'))}</td><td class="n">${fmt(sum(R,c=>c.kmFill||0))}</td><td class="n">${fmt(sum(R,c=>c.kmAct||0))}</td><td class="n">${sgn(sum(R,c=>c.xsV||0))}</td><td class="n" title="إجمالي الممشي الفعلي ÷ إجمالي اللترات">${k.length?(sum(k,'kmAct')/sum(k,'lit')).toFixed(2):'—'}</td><td></td></tr>`,tRender);
+}
+
+let CUR_='sum';
+function setMonth(i){MI=i;D=ALL.months[i];P=i>0?ALL.months[i-1]:null;if(CF.dev&&!D.cars.some(c=>c.dev===CF.dev))CF.dev=null;badges();go(CUR_)}
+const PAGES={sum:sRender};
+function go(p){CUR_=p;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.p===p));document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
+ PAGES[p]();try{history.replaceState(null,'','#'+p)}catch(e){}}
+badges();
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>go(t.dataset.p));
+go('sum');
+</script><!--UNIFY--><style>body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif!important}
+.kpi{border-radius:14px!important}
+.kpi .t,.kpi>.h{font-size:12.8px!important;font-weight:400!important}
+.kpi .v{font-weight:700!important}
+</style><script>(function(){const AR='؀-ۿ';const R1=new RegExp('(^|[^'+AR+'])مليون(?![؀-ۿ])','g'),R2=new RegExp('(^|[^'+AR+'])ريال(?![؀-ۿ])','g');
+const fix=n=>{const t=n.nodeValue;if(!t||(t.indexOf('مليون')<0&&t.indexOf('ريال')<0))return;const v=t.replace(R1,'$1م').replace(R2,'$1ر.س');if(v!==t)n.nodeValue=v};
+const SK={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1};
+const walk=r=>{if(r.nodeType===3){if(!SK[r.parentNode&&r.parentNode.nodeName])fix(r);return}if(r.nodeType!==1||SK[r.nodeName])return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(!SK[n.parentNode.nodeName])fix(n)};
+const run=()=>walk(document.body);
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(walk)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();</script><!--/UNIFY--><!--INFO-I--><style>.ii{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid currentColor;font:700 10px/1 Georgia,serif;font-style:italic;margin-inline-start:5px;cursor:pointer;opacity:.55;vertical-align:1px;transition:opacity .15s,transform .15s;user-select:none}
+.ii:hover{opacity:1;transform:scale(1.12)}
+.iipop{position:fixed;z-index:9999;width:300px;max-width:calc(100vw - 20px);background:#fff;color:#14213D;border:1px solid #E3E8F0;border-top:3px solid #B8860B;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.22);padding:12px 14px;font-size:12.8px;line-height:1.7;direction:rtl;text-align:right;font-family:inherit}
+.iipop h5{margin:0 0 6px;font-size:13.5px;color:#14213D}
+.iipop .r{margin-top:6px}.iipop .r b{display:block;font-size:11.5px;color:#B8860B}
+.iipop .r span{color:#4B5563}
+.iipop .x{position:absolute;top:6px;left:8px;cursor:pointer;color:#4B5563;font-size:14px}</style><script>(function(){const I={"استهلاك الديزل": ["إجمالي لترات الديزل المعبأة للتريلات خلال الشهر.", "مجموع اللترات (الدريس + التعبئة من المشاريع).", "ملف المحروقات"], "قيمة الديزل": ["تكلفة الديزل المعيارية بنفس أساس تقرير النقليات.", "اللترات × 1.556 ر.س. فاتورة الدريس هي المبلغ الفعلي للشريحة الإلكترونية شامل الضريبة.", "ملف المحروقات"], "معدل اللتر للأسطول": ["عدد الكيلومترات المقطوعة لكل لتر على مستوى الأسطول.", "إجمالي الممشي الفعلي ÷ إجمالي اللترات (للتريلات المسجل لها ممشى). الطبيعي 2.76–3.06 كم/لتر.", "ملف المحروقات + العدادات"], "التريلات ذات الاستهلاك المرتفع": ["التريلات التي يستهلك ديزلها أكثر من المعدل الطبيعي.", "عدد التريلات التي يقل معدل اللتر فيها عن 2.76 كم/لتر (مرتفع قليلاً / مرتفع / مرتفع جداً).", "ملف المحروقات"], "خسارة الاستهلاك الزائد": ["قيمة الديزل المصروف زيادة عن الممشي الفعلي.", "مجموع قيمة الاستهلاك الزائد للتريلات التي يزيد ممشاها طبقاً للتعبئة على ممشاها الفعلي. الممشي طبقاً للتعبئة = (اللترات − لترات السكون) × 2.941.", "ملف المحروقات"], "قيمة التوفير": ["قيمة الديزل الموفّر في التريلات التي قطعت أكثر من المتوقع.", "مجموع القيمة السالبة للاستهلاك الزائد للتريلات التي ممشاها الفعلي أعلى. الصافي = الخسارة − التوفير.", "ملف المحروقات"], "ساعات التشغيل (السكون)": ["الساعات التي كان فيها المحرك يعمل والتريلا متوقفة.", "مجموع ساعات السكون لكل التريلات.", "نظام التتبع"], "قيمة الديزل في وضع السكون": ["تكلفة الديزل المحروق والتريلا متوقفة.", "ساعات السكون × 3 لتر × 1.55 ر.س.", "نظام التتبع"], "مؤشر انحراف الاستهلاك": ["نسبة التريلات التي يبتعد استهلاكها عن المعدل الطبيعي.", "عدد التريلات ذات الاستهلاك المرتفع ÷ إجمالي التريلات.", "ملف المحروقات"], "عدد التريلات": ["عدد التريلات المسجلة في ملف المحروقات للشهر.", "عدد التريلات ضمن الفلاتر المختارة.", "ملف المحروقات"], "كمية الديزل": ["إجمالي لترات الديزل المعبأة للتريلات خلال الشهر.", "مجموع اللترات (الدريس + التعبئة من المشاريع)، مقسمة إلى سكون (ساعات السكون × 3 لتر) وحركة (الباقي).", "ملف المحروقات"], "الممشي الفعلي": ["إجمالي الكيلومترات المقطوعة فعلياً حسب العدادات.", "مجموع الممشي الفعلي لكل التريلات، ومقارنته بالممشي طبقاً للتعبئة = (اللترات − لترات السكون) × 2.941.", "العدادات"], "متوسط استهلاك التريلا": ["متوسط لترات الديزل للتريلا الواحدة خلال الشهر.", "إجمالي اللترات ÷ عدد التريلات.", "ملف المحروقات"], "قيمة الديزل شامل الضريبة": ["المبلغ الفعلي المدفوع لمحطات الدريس عن الشهر شامل الضريبة.", "مجموع مبلغ الشريحة الإلكترونية + ضريبة القيمة المضافة 15%.", "ملف المحروقات (تقرير الدريس)"], "نسبة التريلات بخسارة": ["نسبة التريلات التي استهلكت ديزل أكثر من ممشاها.", "التريلات التي ممشاها طبقاً للتعبئة أعلى من الفعلي ÷ إجمالي التريلات.", "ملف المحروقات"], "نسبة ساعات السكون": ["نسبة وقت تشغيل المحرك بدون حركة.", "ساعات السكون ÷ (ساعات الحركة + ساعات السكون).", "نظام التتبع"], "نسبة ديزل السكون": ["نسبة قيمة الديزل المحروق في السكون من إجمالي قيمة الديزل.", "قيمة ديزل السكون ÷ قيمة الديزل.", "نظام التتبع + ملف المحروقات"]};const ks=Object.keys(I);
+const rx=k=>new RegExp('^'+k.replace(/[.+?^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*')+'$');const R=ks.map(k=>[rx(k),I[k]]);
+const find=t=>{t=t.replace(/\s+/g,' ').trim();for(const [r,v] of R)if(r.test(t))return v;return null};
+let pop=null;const close=()=>{if(pop){pop.remove();pop=null}};
+function open(el,title,v){close();pop=document.createElement('div');pop.className='iipop';
+ pop.innerHTML=`<span class="x">✕</span><h5>${title}</h5><div class="r"><b>التعريف</b><span>${v[0]}</span></div><div class="r"><b>طريقة الحساب</b><span>${v[1]}</span></div>${v[2]&&v[2]!=='—'?`<div class="r"><b>المصدر</b><span>${v[2]}</span></div>`:''}`;
+ document.body.appendChild(pop);const b=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+ let x=b.left+b.width/2-w/2,y=b.bottom+8;x=Math.max(10,Math.min(x,innerWidth-w-10));if(y+h>innerHeight-10)y=Math.max(10,b.top-h-8);
+ pop.style.left=x+'px';pop.style.top=y+'px';pop.querySelector('.x').onclick=close}
+const own=e=>[...e.childNodes].filter(n=>n.nodeType===3||(n.nodeType===1&&!['SMALL','SPAN','B','svg'].includes(n.tagName)&&!n.classList.contains('ii'))).map(n=>n.textContent).join('').trim();
+function cands(){const o=[];document.querySelectorAll('.kpi').forEach(k=>{const t=k.querySelector('.t,.h');if(t)o.push([t,t.textContent.trim()])});
+ document.querySelectorAll('.gc .gt,.gcard .gt,.card.gauge>.t,.bt>.h,.tstats .h').forEach(e=>o.push([e,own(e)]));
+ document.querySelectorAll('.mini>div>span').forEach(e=>o.push([e,e.textContent.replace(/\s*•.*$/,'').trim()]));return o}
+function scan(){cands().forEach(([t,raw])=>{if(!t||t.querySelector('.ii'))return;
+ const title=raw.replace(/i$/,'').trim(),v=find(title);if(!v)return;const s=document.createElement('span');s.className='ii';s.textContent='i';s.title='طريقة الحساب';
+ s.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();pop&&pop._for===s?close():(open(s,title,v),pop._for=s)});t.appendChild(s)})}
+document.addEventListener('click',e=>{if(pop&&!pop.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('scroll',close,true);
+let q=0;new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;scan()})}}).observe(document.documentElement,{childList:true,subtree:true});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();})();</script><!--/INFO-I--></body></html>
